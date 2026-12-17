@@ -17,5 +17,6 @@
 - [ ] Replace Work topic prompts with accurate public case studies; do not invent outcomes.
 - [ ] Add only approved images and downloads; keep confidential information private.
 - [ ] Confirm DNS points `sumeshkhadgi.com.np` to GitHub Pages.
-- [ ] In Settings → Pages, select GitHub Actions if needed and enable Enforce HTTPS after domain verification.
+- [ ] In Settings → Pages, select GitHub Actions before the first deployment; rerun the Pages workflow from `main`.
+- [ ] Enable Enforce HTTPS after DNS verification.
 - [ ] Check the deployed custom-domain site and sitemap after the first successful Pages deployment.

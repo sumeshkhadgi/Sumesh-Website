@@ -65,10 +65,12 @@ actions; the site itself has no build dependencies.
 4. Once the domain is verified, enable **Enforce HTTPS** in **Settings →
    Pages**.
 
-The workflow can configure the Pages site when it runs, but repository
-permissions or DNS verification may still require an owner to complete the
-settings steps above. Confirm the deployment and custom domain before sharing
-the site.
+The first Pages run requires the site to be enabled in **Settings → Pages**.
+The workflow uses the repository's standard `GITHUB_TOKEN` and does not have
+the elevated credential needed to create a Pages site itself. After selecting
+**GitHub Actions** in step 1, rerun **Deploy static website to GitHub Pages**
+from the Actions tab with the `main` branch selected. Confirm the workflow
+finishes successfully before sharing the site.
 
 `robots.txt` and `sitemap.xml` advertise the public routes on the custom
 domain. The sitemap intentionally excludes the 404 page and internal assets.
