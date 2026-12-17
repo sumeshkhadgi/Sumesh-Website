@@ -1,928 +1,157 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sumesh Khadgi — Non-Profit Finance & Financial Systems</title>
-<meta name="description" content="Sumesh Khadgi — non-profit finance professional specialising in multi-country fund accounting, grant compliance, and financial systems implementation.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173c30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='30' fill='%23d5aa68'%3ESK%3C/text%3E%3C/svg%3E">
-<style>
-  :root{
-    --bg: #0E2019;
-    --panel: #15291F;
-    --panel-2: #112319;
-    --rule: #2C4A3B;
-    --rule-soft: #1F3A2C;
-    --paper: #F3EFE3;
-    --ink-soft: #AFC3B4;
-    --ink-faint: #7E9689;
-    --gold: #C6A15B;
-    --gold-bright: #E0C081;
-    --max: 860px;
-    --pad: 28px;
-  }
-
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-
-  body{
-    margin:0;
-    background: var(--bg);
-    background-image:
-      radial-gradient(1200px 500px at 15% -10%, rgba(198,161,91,0.06), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, rgba(198,161,91,0.04), transparent 55%);
-    color: var(--paper);
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  ::selection{ background: var(--gold); color: #0E2019; }
-
-  .mono{ font-family: 'IBM Plex Mono', monospace; }
-
-  .wrap{
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 var(--pad);
-  }
-
-  /* ---------- NAV ---------- */
-  header.nav{
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(14,32,25,0.86);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--rule-soft);
-  }
-  .nav-inner{
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 16px var(--pad);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .nav-mark{
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 18px;
-    letter-spacing: 0.02em;
-    text-decoration: none;
-    color: var(--paper);
-  }
-  .nav-mark span{ color: var(--gold); }
-  nav.links{
-    display: flex;
-    gap: 26px;
-    list-style: none;
-    margin: 0; padding: 0;
-  }
-  nav.links a{
-    text-decoration: none;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    position: relative;
-    padding-bottom: 3px;
-    transition: color .2s ease;
-  }
-  nav.links a:hover{ color: var(--gold-bright); }
-  .nav-toggle{ display:none; background:none; border:none; color: var(--paper); font-size: 22px; cursor:pointer; }
-
-  @media (max-width: 680px){
-    nav.links{
-      position: absolute;
-      top: 58px; left: 0; right: 0;
-      flex-direction: column;
-      background: var(--panel-2);
-      border-bottom: 1px solid var(--rule-soft);
-      padding: 18px var(--pad) 22px;
-      gap: 16px;
-      display: none;
-    }
-    nav.links.open{ display: flex; }
-    .nav-toggle{ display: block; }
-  }
-
-  /* ---------- HERO ---------- */
-  .hero{
-    padding: 96px 0 70px;
-    position: relative;
-  }
-  .eyebrow{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-  .eyebrow::before{
-    content: "";
-    width: 26px; height: 1px;
-    background: var(--gold);
-    display: inline-block;
-  }
-  .hero h1{
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: clamp(40px, 7vw, 64px);
-    line-height: 1.04;
-    margin: 0 0 18px;
-    letter-spacing: -0.01em;
-  }
-  .hero h1 em{
-    font-style: italic;
-    font-weight: 500;
-    color: var(--gold-bright);
-  }
-  .hero p.lede{
-    max-width: 620px;
-    font-size: 18px;
-    color: var(--ink-soft);
-    margin: 0 0 34px;
-  }
-  .hero-meta{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 22px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    color: var(--ink-faint);
-  }
-  .hero-meta a{ color: var(--ink-soft); text-decoration: none; border-bottom: 1px dotted var(--rule); }
-  .hero-meta a:hover{ color: var(--gold-bright); border-color: var(--gold-bright); }
-
-  .seal-wrap{
-    position: absolute;
-    right: var(--pad);
-    top: 80px;
-    width: 176px; height: 176px;
-  }
-.seal-photo-frame{
-    position: absolute;
-    top: 20px; left: 20px;
-    width: 136px; height: 136px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: var(--panel);
-    display: flex; align-items: center; justify-content: center;
-    border: 2px solid var(--gold);        /* ← add this line */
-    box-shadow: 0 0 0 4px rgba(198,161,91,0.12);  /* ← optional soft halo */
-}
-  .seal-photo-frame .fallback{
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 42px;
-    color: var(--paper);
-  }
-  .seal-photo-frame img{
-    position: absolute;
-    inset: 0;
-    width: 100%; height: 100%;
-    object-fit: cover;
-    filter: grayscale(0.4) sepia(0.18) saturate(1.15) contrast(1.02);
-  }
-  @media (max-width: 780px){ .seal-wrap{ display:none; } }
-
-  /* ---------- SECTION FRAME (ledger header) ---------- */
-  section{ padding: 62px 0; }
-  section + section{ border-top: 1px solid var(--rule-soft); }
-
-  .ledger-head{
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-top: 1.5px solid var(--gold);
-    border-bottom: 1px solid var(--rule);
-    padding: 10px 0;
-    margin-bottom: 34px;
-  }
-  .ledger-head h2{
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 22px;
-    letter-spacing: 0.01em;
-    margin: 0;
-  }
-  .ledger-head .tag{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  .lede-block p{ color: var(--ink-soft); max-width: 680px; }
-
-  /* ---------- EXPERIENCE ---------- */
-  .org{
-    margin-bottom: 40px;
-  }
-  .org:last-child{ margin-bottom: 0; }
-  .org-name{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-  .role{
-    padding: 16px 0;
-    border-bottom: 1px dashed var(--rule);
-  }
-  .role:last-child{ border-bottom: none; }
-  .role-row{
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .role-title{
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 19px;
-    color: var(--paper);
-  }
-  .leader{
-    flex: 1;
-    border-bottom: 1px dotted var(--ink-faint);
-    min-width: 24px;
-    margin-bottom: 6px;
-    opacity: .6;
-  }
-  .role-date{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    color: var(--ink-soft);
-    white-space: nowrap;
-  }
-  .role-tag{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 10.5px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--bg);
-    background: var(--gold);
-    padding: 2px 8px;
-    border-radius: 2px;
-    margin-left: 4px;
-  }
-  ul.bullets{
-    margin: 12px 0 0;
-    padding: 0 0 0 18px;
-    color: var(--ink-soft);
-  }
-  ul.bullets li{
-    margin-bottom: 8px;
-    padding-left: 4px;
-  }
-  ul.bullets li::marker{ color: var(--gold); }
-
-  .note{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    font-style: italic;
-    color: var(--ink-faint);
-    margin: 0 0 18px;
-  }
-
-  /* ---------- SKILLS ---------- */
-  .skill-grid{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .chip{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    color: var(--paper);
-    border: 1px solid var(--rule);
-    background: var(--panel);
-    padding: 7px 12px;
-    border-radius: 3px;
-    transition: border-color .2s ease, color .2s ease;
-  }
-  .chip:hover{ border-color: var(--gold); color: var(--gold-bright); }
-
-  /* ---------- TWO COL LISTS ---------- */
-  .two-col{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px 40px;
-  }
-  @media (max-width: 640px){ .two-col{ grid-template-columns: 1fr; } }
-  .line-item{
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 9px 0;
-    border-bottom: 1px dashed var(--rule-soft);
-    font-size: 14.5px;
-  }
-  .line-item .what{ color: var(--paper); }
-  .line-item .when{
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    color: var(--ink-faint);
-    white-space: nowrap;
-  }
-
-  /* ---------- EDUCATION ---------- */
-  .edu-item{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 16px 0;
-    border-bottom: 1px dashed var(--rule);
-  }
-  .edu-item:last-child{ border-bottom: none; }
-  .edu-degree{ font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; }
-  .edu-school{ color: var(--ink-soft); font-size: 14px; margin-top: 3px; }
-  .edu-score{ color: var(--gold); font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
-  .edu-year{ font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--ink-faint); white-space: nowrap; }
-
-  /* ---------- FOOTER ---------- */
-  footer{
-    padding: 60px 0 50px;
-    border-top: 1px solid var(--rule-soft);
-  }
-  .footer-grid{
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 30px;
-  }
-  footer h3{
-    font-family: 'Fraunces', serif;
-    font-size: 26px;
-    font-weight: 600;
-    margin: 0 0 14px;
-  }
-  footer p{ color: var(--ink-soft); max-width: 420px; margin: 0 0 20px; }
-  .footer-links{
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-  }
-  .footer-links a{
-    text-decoration: none;
-    color: var(--paper);
-    border-bottom: 1px solid var(--gold);
-    padding-bottom: 2px;
-  }
-  .footer-links a:hover{ color: var(--gold-bright); }
-  .copyright{
-    margin-top: 44px;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11.5px;
-    color: var(--ink-faint);
-  }
-
-  /* ---------- REVEAL ---------- */
-  /* Content is visible by default (progressive enhancement).
-     Only when JS confirms it can run the reveal animation do we hide-then-show. */
-  .js-reveal-ready .reveal{
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity .6s ease, transform .6s ease;
-  }
-  .reveal.in{ opacity: 1; transform: translateY(0); }
-
-  @media (prefers-reduced-motion: reduce){
-    .reveal{ opacity: 1; transform: none; transition: none; }
-    html{ scroll-behavior: auto; }
-  }
-
-  a:focus-visible, button:focus-visible{
-    outline: 2px solid var(--gold-bright);
-    outline-offset: 3px;
-  }
-
-  /* ---------- REDESIGNED PORTFOLIO ---------- */
-  :root{
-    --bg: #f5f4ef;
-    --panel: #ffffff;
-    --panel-2: #eef0e9;
-    --rule: #d7ddd4;
-    --rule-soft: #e5e8e1;
-    --paper: #1d2b24;
-    --ink-soft: #52635a;
-    --ink-faint: #718078;
-    --gold: #a77235;
-    --gold-bright: #d5aa68;
-    --max: 1080px;
-    --pad: 28px;
-  }
-
-  body{
-    background: var(--bg);
-    background-image:
-      radial-gradient(900px 400px at 90% 4%, rgba(35,91,69,.07), transparent 62%),
-      radial-gradient(700px 360px at 4% 32%, rgba(167,114,53,.05), transparent 65%);
-    color: var(--paper);
-  }
-  .skip-link{
-    position: fixed;
-    top: 10px;
-    left: 10px;
-    z-index: 100;
-    padding: 10px 14px;
-    background: var(--paper);
-    color: white;
-    border-radius: 6px;
-    transform: translateY(-160%);
-  }
-  .skip-link:focus{ transform: translateY(0); }
-  header.nav{
-    background: rgba(245,244,239,.92);
-    border-bottom-color: var(--rule);
-    backdrop-filter: blur(14px);
-  }
-  .nav-inner{ max-width: 1136px; padding-top: 15px; padding-bottom: 15px; }
-  .nav-mark{ color: #1d392d; font-size: 19px; }
-  nav.links{ gap: 20px; }
-  nav.links a{
-    color: var(--ink-soft);
-    font-size: 11px;
-    letter-spacing: .08em;
-  }
-  .nav-toggle{ color: var(--paper); }
-  .hero.wrap{
-    max-width: 1080px;
-    margin: 38px auto 0;
-    padding: 76px 64px 60px;
-    overflow: hidden;
-    border-radius: 18px;
-    background: #173c30;
-    background-image:
-      radial-gradient(600px 360px at 88% 18%, rgba(213,170,104,.2), transparent 68%),
-      linear-gradient(125deg, #173c30, #102d25);
-    box-shadow: 0 20px 55px rgba(27,48,38,.12);
-  }
-  .hero .eyebrow{ color: #dfb879; }
-  .hero .eyebrow::before{ background: #dfb879; }
-  .hero h1{ color: #f7f5ed; font-size: clamp(46px, 7vw, 76px); }
-  .hero p.lede{ max-width: 590px; color: #d0ddd4; font-size: 19px; }
-  .hero-meta{ color: #c1d0c6; gap: 10px 18px; }
-  .hero-meta a{ color: #f0dfc0; border-color: rgba(240,223,192,.45); }
-  .hero-meta a:hover{ color: white; border-color: white; }
-  .seal-wrap{ right: 48px; top: 50%; transform: translateY(-50%); width: 218px; height: 218px; }
-  .seal-photo-frame{
-    top: 20px;
-    left: 20px;
-    width: 178px;
-    height: 178px;
-    border: 2px solid #d5aa68;
-    background: #275541;
-    box-shadow: 0 0 0 10px rgba(213,170,104,.12), 0 18px 48px rgba(0,0,0,.2);
-  }
-  .seal-photo-frame .fallback{ color: #f7f5ed; }
-  .hero-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
-  .hero-actions a{
-    display:inline-flex;
-    align-items:center;
-    min-height:44px;
-    padding:0 17px;
-    border:1px solid rgba(240,223,192,.55);
-    border-radius:6px;
-    color:#f7f5ed;
-    text-decoration:none;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12px;
-    letter-spacing:.04em;
-    transition:background .2s ease, border-color .2s ease;
-  }
-  .hero-actions a:first-child{ background:#d5aa68; border-color:#d5aa68; color:#173c30; font-weight:600; }
-  .hero-actions a:hover{ background:rgba(255,255,255,.12); border-color:#f0dfc0; }
-  .hero-actions a:first-child:hover{ background:#e2bf86; }
-  main > section:not(.hero){ padding-top:66px; padding-bottom:66px; }
-  .ledger-head{
-    border-top:0;
-    border-bottom:1px solid var(--rule);
-    padding:0 0 14px;
-    margin-bottom:28px;
-  }
-  .ledger-head h2{ font-size:27px; letter-spacing:-.02em; }
-  .ledger-head .tag{ color:var(--ink-faint); font-size:10px; }
-  .lede-block p{ color:var(--ink-soft); line-height:1.8; max-width:760px; }
-  .org{
-    margin:0 0 22px;
-    padding:22px 26px 8px;
-    border:1px solid var(--rule);
-    border-radius:10px;
-    background:rgba(255,255,255,.72);
-    box-shadow:0 7px 22px rgba(30,48,37,.035);
-  }
-  .org-name{ color:#50715e; font-size:11px; letter-spacing:.09em; line-height:1.7; }
-  .role{ border-color:var(--rule-soft); }
-  .role-title{ font-size:20px; }
-  .role-date{ color:#65756b; font-size:12px; }
-  ul.bullets{ color:var(--ink-soft); }
-  .role-tag{ background:#e6d3ad; color:#49381e; }
-  .skill-grid{ gap:9px; }
-  .chip{
-    border-color:#d7ded4;
-    background:#fff;
-    color:#35483c;
-    padding:8px 13px;
-    border-radius:999px;
-    font-family:'Inter',sans-serif;
-    font-size:13px;
-  }
-  .chip:hover{ border-color:#72917b; color:#315d45; background:#f7faf6; }
-  .line-item{ border-color:var(--rule); }
-  .line-item .what{ color:var(--paper); }
-  .line-item .when{ color:var(--ink-faint); }
-  .edu-item{ border-color:var(--rule); }
-  .edu-year{ color:var(--ink-faint); }
-  .edu-score{ color:#8f632e; }
-  footer{
-    margin-top:26px;
-    padding-top:52px;
-    border-top:1px solid var(--rule);
-  }
-  footer h3{ font-size:32px; }
-  footer p{ color:var(--ink-soft); }
-  .footer-links a{ color:#294e3b; border-color:#a77235; }
-  .copyright{ color:var(--ink-faint); }
-
-  @media (max-width: 780px){
-    .hero.wrap{ margin:20px var(--pad) 0; padding:54px 34px 42px; }
-    .hero p.lede{ max-width:100%; }
-    .hero-meta{ max-width:100%; }
-    .seal-wrap{ display:none; }
-  }
-  @media (max-width: 680px){
-    :root{ --pad:20px; }
-    .nav-inner{ padding:13px var(--pad); }
-    nav.links{
-      top:52px;
-      background:#f8f7f2;
-      border-bottom-color:var(--rule);
-      box-shadow:0 12px 24px rgba(29,43,36,.08);
-    }
-    .hero.wrap{ padding:46px 25px 34px; border-radius:12px; }
-    .hero h1{ font-size:clamp(42px,12vw,62px); }
-    .hero p.lede{ font-size:17px; }
-    main > section:not(.hero){ padding-top:48px; padding-bottom:48px; }
-    .ledger-head{ align-items:flex-start; gap:12px; }
-    .ledger-head h2{ font-size:24px; }
-    .org{ padding:18px 17px 5px; }
-    .role-row{ gap:5px 9px; }
-    .role-title{ font-size:18px; }
-    .leader{ display:none; }
-    .role-date{ width:100%; }
-    .edu-item{ align-items:flex-start; }
-    .edu-year{ font-size:11px; }
-  }
-  @media (prefers-reduced-motion: reduce){
-    *, *::before, *::after{ scroll-behavior:auto !important; transition-duration:.01ms !important; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <title>A little bit of everything · Sumesh Khadgi</title>
+  <meta name="description" content="A personal digital garden by Sumesh Khadgi: work, ideas, projects, hobbies and everything in between.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="canonical" href="https://sumeshkhadgi.com.np/">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sumesh Khadgi">
+  <meta property="og:title" content="A little bit of everything · Sumesh Khadgi">
+  <meta property="og:description" content="A personal digital garden by Sumesh Khadgi: work, ideas, projects, hobbies and everything in between.">
+  <meta property="og:url" content="https://sumeshkhadgi.com.np/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="A little bit of everything · Sumesh Khadgi">
+  <meta name="twitter:description" content="A personal digital garden by Sumesh Khadgi: work, ideas, projects, hobbies and everything in between.">
 </head>
 <body>
-
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="nav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-mark">Sumesh<span>.</span>Khadgi</a>
-    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
-    <nav class="links" id="main-nav">
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
-      <a href="#governance">Governance</a>
-      <a href="#education">Education</a>
-      <a href="#certifications">Training</a>
-      <a href="#contact">Contact</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">sumesh<span>.</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="writing/index.html">Writing</a>
+      <a href="work/index.html">Work</a>
+      <a href="resources.html">Resources</a>
+      <a href="off-the-clock.html">Off the clock</a>
+      <a href="now.html">Now</a>
+      <a class="nav-cta" href="contact.html">Say hello ↗</a>
     </nav>
-  </div>
-</header>
-
-<main id="main-content" tabindex="-1">
-
-  <!-- HERO -->
-  <section id="top" class="hero wrap">
-    <div class="seal-wrap">
-      <div class="seal-photo-frame">
-        <span class="fallback" aria-label="Sumesh Khadgi">SK</span>
-      </div>
-
-    </div>
-
-    <p class="eyebrow reveal">Non-Profit Finance &amp; Financial Systems</p>
-    <h1 class="reveal">Sumesh Khadgi</h1>
-    <p class="lede reveal">
-      Balancing the books for organisations doing work that matters; multi-country fund
-      accounting, grant compliance, and the financial systems that hold it all together.
-    </p>
-    <div class="hero-meta reveal">
-      <span>Kathmandu, Nepal</span>
-      <a href="mailto:sumeshkhadgi@gmail.com">sumeshkhadgi@gmail.com</a>
-      <a href="https://www.linkedin.com/in/sumesh-khadgi/" target="_blank" rel="noopener">linkedin.com/in/sumesh-khadgi</a>
-      <a href="tel:+9779860395119">+977-9860395119</a>
-    </div>
-    <div class="hero-actions reveal">
-      <a href="mailto:sumeshkhadgi@gmail.com">Get in touch</a>
-      <a href="#experience">Explore experience</a>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="wrap">
-    <div class="ledger-head reveal">
-      <h2>About</h2>
-      <span class="tag">Summary</span>
-    </div>
-    <div class="lede-block reveal">
-      <p>
-        Non-profit finance professional with 5+ years' experience spanning multi-country fund
-        accounting, grant compliance, and financial systems implementation. Currently leading
-        the architectural design of a Microsoft Dynamics 365 Business Central rollout across a
-        four-country charity operation — building multi-entity consolidation, SORP-compliant
-        classification, and donor reporting frameworks from the ground up.
-      </p>
-      <p>
-        Combines hands-on FCDO grant management and audit readiness with governance experience
-        as Treasurer of a national youth-led NGO, overseeing a NPR 10 crore annual budget. XERO
-        Level 2 Certified, with a track record of reducing coding error rates and strengthening
-        financial controls across cross-border finance teams.
-      </p>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience" class="wrap">
-    <div class="ledger-head reveal">
-      <h2>Experience</h2>
-      <span class="tag">Professional Record</span>
-    </div>
-
-    <div class="org reveal">
-      <div class="org-name">United World Schools (UWS) — Kathmandu, Nepal · Hybrid, supporting UK / Nepal / Cambodia / Myanmar / Madagascar</div>
-
-      <div class="role">
-        <div class="role-row">
-          <span class="role-title">Senior Global Finance Officer</span>
-          <span class="leader"></span>
-          <span class="role-date">Jan 2026 — Present</span>
-        </div>
-        <ul class="bullets">
-          <li>Leading architectural design of a Microsoft Dynamics 365 Business Central implementation — a seven-dimension accounting model, multi-entity company structure, intercompany accounts, and SORP CA/FR/GV classification logic — in coordination with senior leadership.</li>
-          <li>Own the monthly close cycle: receive, review, and reconcile cashbook reports from four country finance teams, and upload invoices, bills, and consolidated entries into XERO.</li>
-          <li>Prepare and monitor FCDO financial reports, claims, and budgets against donor timelines; run cost-centre analysis across schools and locations and regular budget variance analyses.</li>
-          <li>Reduced incorrect account-coding error rates from 20% to 5% across 4,000+ monthly transaction lines through structured coaching and a Capacity Development Plan spanning four countries.</li>
-          <li>Deliver 100% of required external audit documentation on time with zero material findings, including direct liaison with auditors on grant, expense, and Gift Aid matters.</li>
-          <li>Present financial and operational insights through dashboards, KPI cards, and a structured multi-country audit findings tracker.</li>
-          <li>Pilot AI-assisted tools for data validation, variance analysis, and reporting support under appropriate human review and governance controls.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-row">
-          <span class="role-title">Global Finance Officer</span>
-          <span class="leader"></span>
-          <span class="role-date">Aug 2024 — Dec 2025</span>
-        </div>
-        <ul class="bullets">
-          <li>Supported HubSpot–XERO integration to improve donor traceability and automated Gift Aid form processing.</li>
-          <li>Supported fundraising bids and proposals — including EAC and BBC Radio 4 Appeal — through budget verification, MoU drafting, and cash flow projections.</li>
-          <li>Prepared monthly income reports and reconciliation statements, including weekly reconciliation reviews with the fundraising team.</li>
-          <li>Delivered ongoing capacity development to finance teams across Nepal, Cambodia, Madagascar, and Myanmar through one-to-one coaching and structured report reviews.</li>
-          <li>Led preparatory groundwork — setup, documentation, training, demo environments — for a unified accounting system rollout across country programmes.</li>
-          <li>Served as key liaison to external auditors via the Inflo platform across annual, internal, and donor-specific audits.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="org reveal">
-      <div class="org-name">YUWA — Kathmandu, Nepal · On-site</div>
-
-      <div class="role">
-        <div class="role-row">
-          <span class="role-title">Finance and Admin Officer</span>
-          <span class="leader"></span>
-          <span class="role-date">Sep 2022 — Jun 2024</span>
-        </div>
-        <ul class="bullets">
-          <li>Conducted internal audits and monitored cash flow, preparing monthly financial reports with activity-level budget tracking.</li>
-          <li>Prepared monthly payroll and grant financial reports for institutional donors, and performed monthly cash and bank reconciliations.</li>
-          <li>Ensured compliance with TDS payment, E-TDS filing, and tax return filing under the Income Tax Act of Nepal.</li>
-          <li>Analysed budget vs. actual expenditure across program grants, identifying and resolving variances.</li>
-          <li>Oversaw HR administration for program staff and managed logistics, procurement, and quarterly asset verification.</li>
-        </ul>
-      </div>
-
-      <div class="role">
-        <div class="role-row">
-          <span class="role-title">Finance and Admin Assistant</span>
-          <span class="leader"></span>
-          <span class="role-date">Aug 2021 — Aug 2022</span>
-        </div>
-        <ul class="bullets">
-          <li>Entered and maintained financial data in accounting software, managing accounts payable and receivable.</li>
-          <li>Assisted in preparing documentation for audits and compliance reviews.</li>
-          <li>Compiled financial data and prepared reports, coordinating across departments.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="org reveal">
-      <div class="org-name">JBRH Associates — Anamnagar, Kathmandu, Nepal</div>
-      <div class="role">
-        <div class="role-row">
-          <span class="role-title">Articleship Trainee</span>
-          <span class="leader"></span>
-          <span class="role-date">Jun 2020 — Aug 2020</span>
-        </div>
-        <ul class="bullets">
-          <li>Collaborated with senior article trainees to conduct audits and managed E-TDS processes for clients.</li>
-          <li>Executed data entries in accounting systems and prepared bank reconciliation statements for clients.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="wrap">
-    <div class="ledger-head reveal">
-      <h2>Core Skills</h2>
-      <span class="tag">Toolkit</span>
-    </div>
-    <div class="skill-grid reveal">
-      <span class="chip">Fund Accounting &amp; SORP Compliance</span>
-      <span class="chip">Multi-Entity Consolidation</span>
-      <span class="chip">Grant Lifecycle Management (FCDO)</span>
-      <span class="chip">Microsoft Dynamics 365 Business Central</span>
-      <span class="chip">XERO — Level 2 Certified</span>
-      <span class="chip">Accounting Systems Integration</span>
-      <span class="chip">Internal Controls &amp; Audit Readiness</span>
-      <span class="chip">Budget &amp; Variance Analysis</span>
-      <span class="chip">Donor Compliance &amp; Reporting</span>
-      <span class="chip">Cross-Country Team Capacity Building</span>
-      <span class="chip">Financial Data Visualization</span>
-      <span class="chip">AI-Assisted Financial Workflows</span>
-      <span class="chip">Advanced Excel</span>
-    </div>
-  </section>
-
-  <!-- GOVERNANCE -->
-  <section id="governance" class="wrap">
-    <div class="ledger-head reveal">
-      <h2>Board &amp; Governance</h2>
-      <span class="tag">Concurrent · Volunteer</span>
-    </div>
-    <p class="note reveal">Held alongside UWS employment, in a volunteer governance capacity following prior staff tenure at YUWA.</p>
-    <div class="org reveal">
-      <div class="org-name">YUWA — Kathmandu, Nepal</div>
-      <div class="role">
-        <div class="role-row">
-          <span class="role-title">Treasurer</span>
-          <span class="leader"></span>
-          <span class="role-date">Sep 2024 — Sep 2026</span>
-        </div>
-        <ul class="bullets">
-          <li>Hold mandatory signatory authority for all banking transactions and approve annual and project-specific budgets alongside two co-signatories — overseeing an annual budget of approximately NPR 10 crores.</li>
-          <li>Lead capacity development and mentoring for the finance department, reducing staff turnover and stabilising operations through leadership transitions and project closures.</li>
-          <li>Present financial reports to the Board regularly to support data-driven governance, and ensure the statutory audit is conducted annually — presenting results to General Members at the AGM.</li>
-          <li>Serve as primary liaison with donors on key financial matters and mentor incoming Executive Board members for handover.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="lede-block reveal" style="margin-top: 30px;">
-      <div class="org-name">Leadership &amp; Volunteer, YUWA</div>
-      <ul class="bullets">
-        <li>Facilitated financial literacy sessions for young people, and helped develop YUWA's organisational financial strategic plan and priorities.</li>
-        <li>Represented YUWA in trainings, seminars, consultations, and conferences to strengthen organisational position and reach.</li>
-        <li>Received mentorship in organisational development, financial and procurement practice, and inclusive youth participation from thematic leads at YUWA and UWS.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education" class="wrap">
-    <div class="ledger-head reveal">
-      <h2>Education</h2>
-      <span class="tag">Academic Record</span>
-    </div>
-    <div class="reveal">
-      <div class="edu-item">
+    <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
         <div>
-          <div class="edu-degree">Master of Business Administration (MBA)</div>
-          <div class="edu-school">Lincoln International College of Management and IT (Lincoln University) · <span class="edu-score">GPA 3.81</span></div>
+          <span class="sticker">Personal website · Kathmandu, Nepal</span>
+          <h1>A little bit<br>of <span class="serif">everything.</span></h1>
+          <p class="lede">I'm Sumesh. Finance is what I do, curiosity is what keeps me busy. This is my corner of the internet for work, ideas, experiments, rabbit holes and the things I enjoy when I'm not staring at a spreadsheet.</p>
+          <div class="actions">
+            <a class="btn dark" href="writing/index.html">Explore the garden ↓</a>
+            <a class="btn outline" href="about.html">Who am I? ↗</a>
+          </div>
         </div>
-        <div class="edu-year">2026</div>
+        <div class="hero-art" role="img" aria-label="Abstract colourful collage with a friendly hello">
+          <div class="art-paper"></div>
+          <div class="art-circle"></div>
+          <div class="art-sun"></div>
+          <div class="art-note">CURRENTLY IN MY MANY-TABS ERA</div>
+          <div class="art-type" aria-hidden="true">HELLO!</div>
+          <div class="art-small" aria-hidden="true">WORK<br>IN<br>PROGRESS</div>
+          <div class="art-scribble" aria-hidden="true">nice to meet you ✳</div>
+        </div>
       </div>
-      <div class="edu-item">
-        <div>
-          <div class="edu-degree">Bachelor in Business Studies (BBS)</div>
-          <div class="edu-school">Divya Gyan College, Tribhuvan University · <span class="edu-score">53.5%</span></div>
-        </div>
-        <div class="edu-year">2017 — 2021</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="edu-degree">+2 Higher Secondary, NEB Board</div>
-          <div class="edu-school">Bhanubhakta Memorial College · <span class="edu-score">69%</span></div>
-        </div>
-        <div class="edu-year">2017 — 2018</div>
-      </div>
-      <div class="edu-item">
-        <div>
-          <div class="edu-degree">SLC, Government of Nepal Board</div>
-          <div class="edu-school">Amardeep Secondary School · <span class="edu-score">83.25%</span></div>
-        </div>
-        <div class="edu-year">2014 — 2015</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CERTIFICATIONS -->
-  <section id="certifications" class="wrap">
-    <div class="ledger-head reveal">
-      <h2>Certifications &amp; Trainings</h2>
-      <span class="tag">Most Recent First</span>
-    </div>
-    <div class="two-col reveal">
-      <div class="line-item"><span class="what">L2 XERO Certified Professional</span><span class="when">Dec 2025</span></div>
-      <div class="line-item"><span class="what">L1 XERO Certified Professional</span><span class="when">Nov 2025</span></div>
-      <div class="line-item"><span class="what">Program Management Workshop, YUWA</span><span class="when">Jun 2025</span></div>
-      <div class="line-item"><span class="what">Proposal Writing Workshop, IIMS College</span><span class="when">May 2025</span></div>
-      <div class="line-item"><span class="what">Data Visualization Workshop, IIMS College</span><span class="when">Apr 2025</span></div>
-      <div class="line-item"><span class="what">Strategic Planning Workshop, YUWA</span><span class="when">Dec 2024</span></div>
-      <div class="line-item"><span class="what">Advance Procurement Training, YUWA</span><span class="when">May 2024</span></div>
-      <div class="line-item"><span class="what">MS PowerPoint Workshop, Intl. IDEA</span><span class="when">Apr 2024</span></div>
-      <div class="line-item"><span class="what">Advance Excel Training (12 hrs)</span><span class="when">Nov 2023</span></div>
-      <div class="line-item"><span class="what">Intersectionality Workshop, ARROW</span><span class="when">May 2023</span></div>
-      <div class="line-item"><span class="what">Advocacy Spaces Training, RHRN</span><span class="when">Nov 2022</span></div>
-      <div class="line-item"><span class="what">Finance &amp; Grant Mgmt., Plan Intl. Nepal</span><span class="when">Oct 2022</span></div>
-      <div class="line-item"><span class="what">MS Office &amp; Tally ERP (60 hrs)</span><span class="when">Aug 2019</span></div>
-    </div>
-  </section>
-
-  <!-- CONTACT / FOOTER -->
-  <footer id="contact" class="wrap">
-    <div class="footer-grid reveal">
-      <div>
-        <h3>Let's talk numbers.</h3>
-        <p>Open to conversations on non-profit finance systems, multi-country fund accounting, and governance. Based in Kathmandu, working across time zones.</p>
-        <div class="footer-links">
-          <a href="mailto:sumeshkhadgi@gmail.com">Email</a>
-          <a href="https://www.linkedin.com/in/sumesh-khadgi/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="tel:+9779860395119">Call</a>
-        </div>
+    </section>
+    <div class="ticker" aria-label="Interests">
+      <div class="wrap">
+        <span>Finance &amp; systems</span><span aria-hidden="true">✳</span>
+        <span>Ideas &amp; rabbit holes</span><span aria-hidden="true">✳</span>
+        <span>Tech &amp; tinkering</span><span aria-hidden="true">✳</span>
+        <span>Life outside work</span>
       </div>
     </div>
-    <div class="copyright">© <span id="year"></span> Sumesh Khadgi · Kathmandu, Nepal</div>
+    <section class="paper-section">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="eyebrow">01 / The human behind the tabs</div><h2>Not a niche.<br>A whole person.</h2></div>
+          <p class="section-desc">A digital garden doesn't need one subject. It just needs someone curious enough to keep planting things.</p>
+        </div>
+        <div class="two-col">
+          <div class="quote">“I like figuring out how things work — from a financial system to the machine on my desk.” <em>And then writing it down.</em></div>
+          <div class="copy">
+            <p>My professional world is non-profit finance: multi-country operations, grants, reporting, controls and making financial systems work better.</p>
+            <p>Outside that, I'm a technology enthusiast, an occasional researcher, a gym-goer and futsal player, a motorbike owner, and someone who can happily disappear into a new topic just because it caught my attention.</p>
+            <p>This site is intentionally broad. Some things here will be polished and useful; others will be unfinished notes, opinions or small personal updates. Think of it as a garden, not a finished catalogue.</p>
+            <a class="btn outline" href="about.html">A little more about me ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="eyebrow">02 / Explore the garden</div><h2>Follow your curiosity.</h2></div>
+          <p class="section-desc">No rigid categories. Just different paths into things I've been thinking about, making, learning or enjoying.</p>
+        </div>
+        <div class="card-grid">
+          <a class="tile" href="writing/index.html"><span class="tile-icon">✎</span><h3>The notebook</h3><p>Research notes, opinions, explainers, personal essays and rabbit holes.</p><span class="tile-foot">Writing &amp; ideas ↗</span></a>
+          <a class="tile" href="work/index.html"><span class="tile-icon">▦</span><h3>Things I've made</h3><p>Projects, tools, experiments and work worth sharing.</p><span class="tile-foot">Projects &amp; portfolio ↗</span></a>
+          <a class="tile" href="resources.html"><span class="tile-icon">▤</span><h3>The resource shelf</h3><p>Templates, guides, learning materials and useful downloads.</p><span class="tile-foot">Browse resources ↗</span></a>
+          <a class="tile" href="off-the-clock.html"><span class="tile-icon">🏍️</span><h3>Off the clock</h3><p>Music, games, bikes, fitness, tech and everyday life.</p><span class="tile-foot">Personal interests ↗</span></a>
+          <a class="tile" href="now.html"><span class="tile-icon">◷</span><h3>Right now</h3><p>A living snapshot of what has my attention lately.</p><span class="tile-foot">Current interests ↗</span></a>
+          <a class="tile" href="contact.html"><span class="tile-icon">↗</span><h3>Find me online</h3><p>Professional conversations, shared interests or a friendly hello.</p><span class="tile-foot">Contact &amp; socials ↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="paper-section">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="eyebrow">03 / A few workbench areas</div><h2>Ideas for future<br>case studies.</h2></div>
+          <p class="section-desc">These are starter topics, not claims about completed projects. Add only work that is public and accurate.</p>
+        </div>
+        <div class="card-grid">
+          <a class="tile" href="work/index.html"><span class="tile-icon">▦</span><h3>Financial models</h3><p>Budget tools, cash-flow forecasts and decision-support models.</p><span class="tile-foot">Placeholder area · Explore work ↗</span></a>
+          <a class="tile" href="work/index.html"><span class="tile-icon">⇄</span><h3>Systems &amp; process</h3><p>Process mapping, implementation notes and workflow improvement.</p><span class="tile-foot">Placeholder area · Explore work ↗</span></a>
+          <a class="tile" href="work/index.html"><span class="tile-icon">⌘</span><h3>Automation &amp; tools</h3><p>Spreadsheet workflows, scripts and productivity experiments.</p><span class="tile-foot">Placeholder area · Explore work ↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="eyebrow">04 / From the notebook</div><h2>Starter notes to grow.</h2></div>
+          <p class="section-desc">These are article prompts and templates, not published claims. Visit the writing garden to search or filter all four.</p>
+        </div>
+        <div class="post-grid">
+          <a class="post-card" href="writing/posts/finance-systems.html"><div class="post-meta"><span>Work · Starter</span><span>✳ 01</span></div><h3>A finance system is more than software</h3><p>Process design, data ownership, people and controls behind a successful migration.</p><div class="post-bottom">Starter idea · Read note ↗</div></a>
+          <a class="post-card" href="writing/posts/digital-innovation-nepal.html"><div class="post-meta"><span>Research · Starter</span><span>✳ 02</span></div><h3>What could a digital innovation hub mean for Nepal?</h3><p>A research trail into fintech and the wider innovation ecosystem.</p><div class="post-bottom">Starter idea · Read note ↗</div></a>
+          <a class="post-card" href="writing/posts/website-digital-garden.html"><div class="post-meta"><span>Personal · Starter</span><span>✳ 04</span></div><h3>The things I want this website to hold</h3><p>Why a personal site can make room for more than a polished CV.</p><div class="post-bottom">Starter idea · Read note ↗</div></a>
+        </div>
+        <p class="actions"><a class="btn outline" href="writing/index.html">Browse all writing ↗</a></p>
+      </div>
+    </section>
+    <section class="paper-section">
+      <div class="wrap">
+        <div class="section-top">
+          <div><div class="eyebrow">05 / Outside the spreadsheet</div><h2>Things I like.<br><span class="serif">No niche required.</span></h2></div>
+          <p class="section-desc">Interests and everyday curiosities, with no professional angle required.</p>
+        </div>
+        <div class="interest-grid">
+          <a class="interest" href="off-the-clock.html"><div class="emoji" aria-hidden="true">🎧</div><h3>Music</h3><p>Artists, albums, playlists and whatever's on repeat.</p></a>
+          <a class="interest" href="off-the-clock.html"><div class="emoji" aria-hidden="true">🖥️</div><h3>Technology</h3><p>Gadgets, software, useful tools and experiments.</p></a>
+          <a class="interest" href="off-the-clock.html"><div class="emoji" aria-hidden="true">🏍️</div><h3>Motorcycles</h3><p>Rides, ownership notes and road stories.</p></a>
+          <a class="interest" href="off-the-clock.html"><div class="emoji" aria-hidden="true">🏋️</div><h3>Fitness &amp; futsal</h3><p>Training, strength progress, sport and consistency.</p></a>
+        </div>
+      </div>
+    </section>
+    <section class="contact-band">
+      <div class="wrap contact-row">
+        <div><div class="eyebrow">The internet is a small place</div><h2>Found something interesting? Let's talk.</h2><p>For professional conversations, shared interests, questions, collaborations or a friendly hello.</p></div>
+        <a class="btn" href="contact.html">Get in touch ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Sumesh Khadgi · Made with curiosity in Kathmandu.</span>
+      <div class="footer-links"><a href="contact.html">Contact</a><a href="index.html">Back home ↑</a></div>
+    </div>
   </footer>
-
-</main>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  // Close mobile nav on link click
-  const nav = document.querySelector('nav.links');
-  const navToggle = document.querySelector('.nav-toggle');
-  navToggle.addEventListener('click', ()=>{
-    const isOpen = nav.classList.toggle('open');
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  });
-  document.querySelectorAll('nav.links a').forEach(a=>{
-    a.addEventListener('click', ()=>{
-      nav.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  // Scroll reveal (progressive enhancement — content is visible by default;
-  // only hidden-then-faded-in once we know JS + IntersectionObserver work)
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('js-reveal-ready');
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{
-        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
-  }
-</script>
-
+  <button class="theme-toggle" type="button" aria-label="Toggle dark theme">◐ Change the mood</button>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
