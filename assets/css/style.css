@@ -22,3 +22,20 @@ body.dark{--paper:#17241f;--card:#20332c;--ink:#f4f0e6;--muted:#b8c5bd;--line:#3
 @media(max-width:800px){.site-header{height:65px;padding:0 19px}.nav{display:none;position:absolute;top:64px;left:0;right:0;padding:18px 20px;background:var(--paper);flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.nav.open{display:flex}.menu{display:block}.wrap{padding:0 19px}.hero{padding:45px 0}.hero-grid{grid-template-columns:1fr;gap:20px}.hero-art{min-height:280px;max-width:440px;width:100%;margin:auto}.art-circle{width:155px;height:155px}.art-sun{width:90px;height:90px}.art-type{font-size:68px;bottom:50px}section{padding:65px 0}.section-top{display:block}.section-desc{margin-top:13px}.two-col,.now-grid{grid-template-columns:1fr;gap:25px}.card-grid,.post-grid{grid-template-columns:repeat(2,1fr)}.interest-grid{grid-template-columns:repeat(2,1fr)}.contact-row{display:block}.contact-row .btn{margin-top:10px}}
 @media(max-width:520px){.card-grid,.post-grid{grid-template-columns:1fr}.interest-grid{grid-template-columns:repeat(2,1fr)}.controls{align-items:stretch}.search{width:100%}.now-row{grid-template-columns:85px 1fr}.timeline-item{grid-template-columns:1fr;gap:8px}.ticker .wrap{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.menu:focus-visible,.theme-toggle:focus-visible{outline-color:var(--lime)}
+:root{--accent:#a65036;--soft-accent:#79583d}
+body.dark{--accent:#f2b8a0;--soft-accent:#d6bd8b}
+.brand span,.nav a:hover,.nav a[aria-current=page],h1 .serif,.quote em{color:var(--accent)}
+.eyebrow,.tile .tile-foot,.timeline-date,.post-bottom{color:var(--soft-accent)}
+.post-meta{color:#66735b}
+.now-row span{color:#61734d}
+.filter{color:#58645f}
+body.dark .post-meta,body.dark .tile .tile-foot,body.dark .timeline-date,body.dark .post-bottom{color:#b8c5bd}
+body.dark .now-row span{color:#b8c5bd}
+body.dark .filter{color:#d1ded5;border-color:#52665e}
+body.dark .timeline-item p,body.dark .timeline-item li{color:#bac7bf}
+body.dark .interest,body.dark .contact-band,body.dark .now-note{color:#202b2c}
+body.dark .interest:focus-visible,body.dark .contact-band a:focus-visible{outline-color:#202b2c}
+.portrait{margin:18px 0 0;background:var(--pink);border:1px solid var(--ink);overflow:hidden}
+.portrait img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover}

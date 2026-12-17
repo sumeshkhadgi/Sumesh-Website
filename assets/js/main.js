@@ -3,22 +3,42 @@
   const body = document.body;
   const nav = document.querySelector('.nav');
   const menu = document.querySelector('.menu');
+  const setMenuOpen = open => {
+    nav?.classList.toggle('open', open);
+    menu?.setAttribute('aria-expanded', String(open));
+  };
   if (menu && nav) {
     menu.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menu.setAttribute('aria-expanded', String(open));
+      setMenuOpen(!nav.classList.contains('open'));
     });
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menu.setAttribute('aria-expanded', 'false');
+      setMenuOpen(false);
     }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        setMenuOpen(false);
+        menu.focus();
+      }
+    });
   }
   const themeButton = document.querySelector('.theme-toggle');
-  const savedTheme = localStorage.getItem('sumesh-theme');
+  let savedTheme = null;
+  try {
+    savedTheme = window.localStorage.getItem('sumesh-theme');
+  } catch (error) {
+    if (!(error instanceof DOMException && error.name === 'SecurityError')) throw error;
+  }
   if (savedTheme === 'dark') body.classList.add('dark');
+  if (themeButton) themeButton.setAttribute('aria-pressed', String(body.classList.contains('dark')));
   if (themeButton) themeButton.addEventListener('click', () => {
     body.classList.toggle('dark');
-    localStorage.setItem('sumesh-theme', body.classList.contains('dark') ? 'dark' : 'light');
+    const dark = body.classList.contains('dark');
+    themeButton.setAttribute('aria-pressed', String(dark));
+    try {
+      window.localStorage.setItem('sumesh-theme', dark ? 'dark' : 'light');
+    } catch (error) {
+      if (!(error instanceof DOMException && error.name === 'SecurityError')) throw error;
+    }
   });
 
   const search = document.querySelector('[data-search]');
@@ -40,7 +60,11 @@
   }
   filterButtons.forEach(button => button.addEventListener('click', () => {
     activeFilter = button.dataset.filter;
-    filterButtons.forEach(item => item.classList.toggle('active', item === button));
+    filterButtons.forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
     updateCards();
   }));
   if (search) search.addEventListener('input', updateCards);

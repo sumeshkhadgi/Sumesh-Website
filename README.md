@@ -1,108 +1,110 @@
 # Sumesh Khadgi — Personal Website V4
 
-A multi-page personal digital garden built with plain HTML, CSS and JavaScript.
-No framework, package manager, build step, or compilation is required.
+A static, multi-page personal digital garden built with plain HTML, CSS and
+vanilla JavaScript. No framework, package manager or build step is required.
 
-## Source completeness note
+## Routes and structure
 
-The supplied V4 repository did not contain its intended homepage or
-`work/index.html`. Its root `index.html` was the writing index, and has been
-placed at `writing/index.html`. The root homepage and work index currently
-identify these omissions rather than inventing personal or portfolio content;
-replace them with the original V4 files when available.
+```text
+index.html
+about.html
+contact.html
+now.html
+off-the-clock.html
+resources.html
+writing/
+  index.html
+  posts/
+    finance-systems.html
+    digital-innovation-nepal.html
+    desk-laboratory.html
+    website-digital-garden.html
+work/
+  index.html
+  projects/
+    project-template.html
+assets/
+  css/style.css
+  js/main.js
+  img/
+  downloads/
+404.html
+robots.txt
+sitemap.xml
+CNAME
+.github/workflows/pages.yml
+```
 
-## What this is
+The pages use ordinary relative links. `/writing/` and `/work/` resolve to
+their respective `index.html` files. The four writing pages are starter
+prompts, not published articles. The Work cards are topic placeholders, not
+claims of completed projects.
 
-V4 is a genuine multi-page site, not a single-page redesign with anchor links.
-It keeps the playful, eclectic visual direction of V3: warm paper background,
-forest-green elements, pastel collage colours, expressive serif headings,
-handmade/sticker-like details, and a friendly personal tone.
+## Preview locally
 
-The site is intentionally broad: professional work, writing, research, things
-made, hobbies, everyday life and current interests all have a place.
+From the repository root, run `python3 -m http.server 8000` and visit
+`http://localhost:8000/`. Stop the server with Ctrl+C.
 
-## Pages included
+## Deploy to GitHub Pages
 
-- `index.html` — home / overview
-- `about.html` — personal introduction
-- `writing/index.html` — searchable writing index
-- `writing/posts/` — four example article templates
-- `work/index.html` — projects, portfolio and things made
-- `resources.html` — downloadable resources library
-- `off-the-clock.html` — hobbies and everyday interests
-- `now.html` — current activity snapshot
-- `contact.html` — contact and social links
+The `pages.yml` workflow publishes the repository root to GitHub Pages after
+pushes to `main`. It uses the official Pages configure, upload and deploy
+actions; the site itself has no build dependencies.
 
-Shared CSS and JavaScript are in `assets/`. All navigation is ordinary relative
-HTML links so the site works on GitHub Pages without a router.
+1. In **Settings → Pages**, select **GitHub Actions** as the build and
+   deployment source if it is not already selected.
+2. Keep the root `CNAME` value as `sumeshkhadgi.com.np`.
+3. At the domain's DNS provider, remove conflicting apex records and add these
+   A records for `@`: `185.199.108.153`, `185.199.109.153`,
+   `185.199.110.153`, and `185.199.111.153`. If the provider supports IPv6,
+   add GitHub Pages' AAAA records:
+   `2606:50c0:8000::153`, `2606:50c0:8001::153`,
+   `2606:50c0:8002::153`, and `2606:50c0:8003::153`. An ALIAS/ANAME record
+   targeting `sumeshkhadgi.github.io` may be used instead when supported.
+   Wait for DNS verification in **Settings → Pages**.
+4. Once the domain is verified, enable **Enforce HTTPS** in **Settings →
+   Pages**.
 
-## Run locally
+The workflow can configure the Pages site when it runs, but repository
+permissions or DNS verification may still require an owner to complete the
+settings steps above. Confirm the deployment and custom domain before sharing
+the site.
 
-1. Extract the ZIP.
-2. Open the extracted `sumesh-website-v4` folder.
-3. Double-click `index.html`, or use VS Code's Live Server extension.
-4. Click every navigation item to confirm the pages open.
+`robots.txt` and `sitemap.xml` advertise the public routes on the custom
+domain. The sitemap intentionally excludes the 404 page and internal assets.
 
-No `npm install`, build, or server configuration is required.
+## Add your own content
 
-## Publish to GitHub Pages
+### Photos
 
-1. Extract the ZIP on your computer.
-2. Open the repository `sumeshkhadgi/Sumesh-Website` in GitHub Desktop, VS Code,
-   or your preferred Git client.
-3. Copy the *contents* of this folder into the repository root. The root should
-   contain `index.html`, `about.html`, `writing/`, `work/`, and `assets/`.
-4. Do not put the whole project inside an extra nested folder.
-5. Keep your existing `CNAME` file (if present) and any required GitHub Pages
-   configuration. The V4 package includes a `CNAME` placeholder for
-   `sumeshkhadgi.com.np`; if your repository already has a correct one, keep it.
-6. Commit to a new branch, review, then merge to `main`.
-7. In GitHub, open Settings → Pages and confirm the existing publishing source.
-8. Allow a few minutes for deployment, then test the custom domain and HTTPS.
+The About page uses the existing `assets/img/sumesh-portrait.jpg`. Replace it
+only with an approved, current photo. Put other optimised images in
+`assets/img/` and use accurate `alt` descriptions. From a writing post, an
+image path starts with `../../assets/img/`. Do not publish a placeholder or
+unapproved photo as a real portrait.
 
-## How to personalise
+### Writing
 
-### Replace the portrait / photos
-- Put your portrait at `assets/img/profile.jpg`.
-- Put other images in `assets/img/`.
-- Search the HTML for `REPLACE_IMAGE` to find image placeholders.
-- Use descriptive alt text. Optimise large photos before uploading.
+Duplicate a page in `writing/posts/`, give it a lowercase slug, update its
+title, description, category and article content, then link it from
+`writing/index.html`. The search and category filters use each card's
+`data-category` and visible text.
 
-### Update text
-- Search for `EDIT:` comments in the HTML.
-- Replace all sample copy and starter ideas with your own writing.
-- Starter article pages are examples/templates, not claims that the articles
-  have been published.
-- Keep employer, donor, colleague and beneficiary information confidential.
-  Use dummy data or sanitised examples for public portfolio items.
+### Projects
 
-### Add a writing post
-1. Duplicate one of the files in `writing/posts/`.
-2. Rename it with a short, lowercase slug, e.g. `learning-excel.html`.
-3. Edit its title, category, date and body.
-4. Add a card linking to it in `writing/index.html`.
-5. Use relative links: from `writing/index.html`, a post link looks like
-   `posts/learning-excel.html`.
+Duplicate `work/projects/project-template.html`, replace its prompts only with
+accurate, approved public information, and add a card linking to it from
+`work/index.html`. Do not claim outcomes or publish confidential employer,
+donor, colleague or beneficiary information.
 
-### Add a project
-1. Duplicate `work/projects/project-template.html`.
-2. Add your project details and any screenshots to `assets/img/`.
-3. Add a project card linking to the new page in `work/index.html`.
-4. Never publish confidential work files.
+### Downloads
 
-### Add downloads
-Put public files in `assets/downloads/` and link to them from `resources.html`.
-Only publish files you own or have permission to share.
+Put only files you own or may share in `assets/downloads/`, then add explicit
+links to them in `resources.html`. The directory note is not a downloadable
+resource.
 
-## Important technical notes
+### Contact details
 
-- Every page loads the same `assets/css/style.css` and `assets/js/main.js`.
-- Pages use relative links and are compatible with GitHub Pages project/custom
-  domain hosting.
-- The menu, theme toggle, writing search/filter and modal are progressive
-  enhancements. Content remains readable if JavaScript is unavailable.
-- Theme preference is stored in `localStorage` when available.
-- The contact form is a mailto-based starter; it does not submit to a server.
-  Replace it with a real form service only if you choose to configure one.
-- The included `CNAME` is a plain text domain declaration. Do not remove it if
-  it is the active custom domain configuration.
+Confirm the email address and replace generic social links with verified
+profiles before promoting the site. The current contact link is mailto-based;
+it does not submit a server-side form.
