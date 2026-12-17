@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sumesh Khadgi — Non-Profit Finance & Financial Systems</title>
 <meta name="description" content="Sumesh Khadgi — non-profit finance professional specialising in multi-country fund accounting, grant compliance, and financial systems implementation.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173c30'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='30' fill='%23d5aa68'%3ESK%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg: #0E2019;
@@ -414,35 +412,215 @@
     outline: 2px solid var(--gold-bright);
     outline-offset: 3px;
   }
+
+  /* ---------- REDESIGNED PORTFOLIO ---------- */
+  :root{
+    --bg: #f5f4ef;
+    --panel: #ffffff;
+    --panel-2: #eef0e9;
+    --rule: #d7ddd4;
+    --rule-soft: #e5e8e1;
+    --paper: #1d2b24;
+    --ink-soft: #52635a;
+    --ink-faint: #718078;
+    --gold: #a77235;
+    --gold-bright: #d5aa68;
+    --max: 1080px;
+    --pad: 28px;
+  }
+
+  body{
+    background: var(--bg);
+    background-image:
+      radial-gradient(900px 400px at 90% 4%, rgba(35,91,69,.07), transparent 62%),
+      radial-gradient(700px 360px at 4% 32%, rgba(167,114,53,.05), transparent 65%);
+    color: var(--paper);
+  }
+  .skip-link{
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    padding: 10px 14px;
+    background: var(--paper);
+    color: white;
+    border-radius: 6px;
+    transform: translateY(-160%);
+  }
+  .skip-link:focus{ transform: translateY(0); }
+  header.nav{
+    background: rgba(245,244,239,.92);
+    border-bottom-color: var(--rule);
+    backdrop-filter: blur(14px);
+  }
+  .nav-inner{ max-width: 1136px; padding-top: 15px; padding-bottom: 15px; }
+  .nav-mark{ color: #1d392d; font-size: 19px; }
+  nav.links{ gap: 20px; }
+  nav.links a{
+    color: var(--ink-soft);
+    font-size: 11px;
+    letter-spacing: .08em;
+  }
+  .nav-toggle{ color: var(--paper); }
+  .hero.wrap{
+    max-width: 1080px;
+    margin: 38px auto 0;
+    padding: 76px 64px 60px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #173c30;
+    background-image:
+      radial-gradient(600px 360px at 88% 18%, rgba(213,170,104,.2), transparent 68%),
+      linear-gradient(125deg, #173c30, #102d25);
+    box-shadow: 0 20px 55px rgba(27,48,38,.12);
+  }
+  .hero .eyebrow{ color: #dfb879; }
+  .hero .eyebrow::before{ background: #dfb879; }
+  .hero h1{ color: #f7f5ed; font-size: clamp(46px, 7vw, 76px); }
+  .hero p.lede{ max-width: 590px; color: #d0ddd4; font-size: 19px; }
+  .hero-meta{ color: #c1d0c6; gap: 10px 18px; }
+  .hero-meta a{ color: #f0dfc0; border-color: rgba(240,223,192,.45); }
+  .hero-meta a:hover{ color: white; border-color: white; }
+  .seal-wrap{ right: 48px; top: 50%; transform: translateY(-50%); width: 218px; height: 218px; }
+  .seal-photo-frame{
+    top: 20px;
+    left: 20px;
+    width: 178px;
+    height: 178px;
+    border: 2px solid #d5aa68;
+    background: #275541;
+    box-shadow: 0 0 0 10px rgba(213,170,104,.12), 0 18px 48px rgba(0,0,0,.2);
+  }
+  .seal-photo-frame .fallback{ color: #f7f5ed; }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+  .hero-actions a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:0 17px;
+    border:1px solid rgba(240,223,192,.55);
+    border-radius:6px;
+    color:#f7f5ed;
+    text-decoration:none;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.04em;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  .hero-actions a:first-child{ background:#d5aa68; border-color:#d5aa68; color:#173c30; font-weight:600; }
+  .hero-actions a:hover{ background:rgba(255,255,255,.12); border-color:#f0dfc0; }
+  .hero-actions a:first-child:hover{ background:#e2bf86; }
+  main > section:not(.hero){ padding-top:66px; padding-bottom:66px; }
+  .ledger-head{
+    border-top:0;
+    border-bottom:1px solid var(--rule);
+    padding:0 0 14px;
+    margin-bottom:28px;
+  }
+  .ledger-head h2{ font-size:27px; letter-spacing:-.02em; }
+  .ledger-head .tag{ color:var(--ink-faint); font-size:10px; }
+  .lede-block p{ color:var(--ink-soft); line-height:1.8; max-width:760px; }
+  .org{
+    margin:0 0 22px;
+    padding:22px 26px 8px;
+    border:1px solid var(--rule);
+    border-radius:10px;
+    background:rgba(255,255,255,.72);
+    box-shadow:0 7px 22px rgba(30,48,37,.035);
+  }
+  .org-name{ color:#50715e; font-size:11px; letter-spacing:.09em; line-height:1.7; }
+  .role{ border-color:var(--rule-soft); }
+  .role-title{ font-size:20px; }
+  .role-date{ color:#65756b; font-size:12px; }
+  ul.bullets{ color:var(--ink-soft); }
+  .role-tag{ background:#e6d3ad; color:#49381e; }
+  .skill-grid{ gap:9px; }
+  .chip{
+    border-color:#d7ded4;
+    background:#fff;
+    color:#35483c;
+    padding:8px 13px;
+    border-radius:999px;
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+  }
+  .chip:hover{ border-color:#72917b; color:#315d45; background:#f7faf6; }
+  .line-item{ border-color:var(--rule); }
+  .line-item .what{ color:var(--paper); }
+  .line-item .when{ color:var(--ink-faint); }
+  .edu-item{ border-color:var(--rule); }
+  .edu-year{ color:var(--ink-faint); }
+  .edu-score{ color:#8f632e; }
+  footer{
+    margin-top:26px;
+    padding-top:52px;
+    border-top:1px solid var(--rule);
+  }
+  footer h3{ font-size:32px; }
+  footer p{ color:var(--ink-soft); }
+  .footer-links a{ color:#294e3b; border-color:#a77235; }
+  .copyright{ color:var(--ink-faint); }
+
+  @media (max-width: 780px){
+    .hero.wrap{ margin:20px var(--pad) 0; padding:54px 34px 42px; }
+    .hero p.lede{ max-width:100%; }
+    .hero-meta{ max-width:100%; }
+    .seal-wrap{ display:none; }
+  }
+  @media (max-width: 680px){
+    :root{ --pad:20px; }
+    .nav-inner{ padding:13px var(--pad); }
+    nav.links{
+      top:52px;
+      background:#f8f7f2;
+      border-bottom-color:var(--rule);
+      box-shadow:0 12px 24px rgba(29,43,36,.08);
+    }
+    .hero.wrap{ padding:46px 25px 34px; border-radius:12px; }
+    .hero h1{ font-size:clamp(42px,12vw,62px); }
+    .hero p.lede{ font-size:17px; }
+    main > section:not(.hero){ padding-top:48px; padding-bottom:48px; }
+    .ledger-head{ align-items:flex-start; gap:12px; }
+    .ledger-head h2{ font-size:24px; }
+    .org{ padding:18px 17px 5px; }
+    .role-row{ gap:5px 9px; }
+    .role-title{ font-size:18px; }
+    .leader{ display:none; }
+    .role-date{ width:100%; }
+    .edu-item{ align-items:flex-start; }
+    .edu-year{ font-size:11px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="nav">
   <div class="nav-inner">
     <a href="#top" class="nav-mark">Sumesh<span>.</span>Khadgi</a>
-    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('nav.links').classList.toggle('open')">☰</button>
-    <nav class="links">
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false">☰</button>
+    <nav class="links" id="main-nav">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#governance">Governance</a>
       <a href="#education">Education</a>
+      <a href="#certifications">Training</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="main-content" tabindex="-1">
 
   <!-- HERO -->
-  <section class="hero wrap">
+  <section id="top" class="hero wrap">
     <div class="seal-wrap">
       <div class="seal-photo-frame">
-        <span class="fallback">SK</span>
-        <img src="assets/img/sumesh-portrait.jpg"
-             alt="Portrait of Sumesh Khadgi"
-             onerror="this.style.display='none'">
+        <span class="fallback" aria-label="Sumesh Khadgi">SK</span>
       </div>
 
     </div>
@@ -458,6 +636,10 @@
       <a href="mailto:sumeshkhadgi@gmail.com">sumeshkhadgi@gmail.com</a>
       <a href="https://www.linkedin.com/in/sumesh-khadgi/" target="_blank" rel="noopener">linkedin.com/in/sumesh-khadgi</a>
       <a href="tel:+9779860395119">+977-9860395119</a>
+    </div>
+    <div class="hero-actions reveal">
+      <a href="mailto:sumeshkhadgi@gmail.com">Get in touch</a>
+      <a href="#experience">Explore experience</a>
     </div>
   </section>
 
@@ -716,8 +898,17 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Close mobile nav on link click
+  const nav = document.querySelector('nav.links');
+  const navToggle = document.querySelector('.nav-toggle');
+  navToggle.addEventListener('click', ()=>{
+    const isOpen = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   document.querySelectorAll('nav.links a').forEach(a=>{
-    a.addEventListener('click', ()=> document.querySelector('nav.links').classList.remove('open'));
+    a.addEventListener('click', ()=>{
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   // Scroll reveal (progressive enhancement — content is visible by default;
