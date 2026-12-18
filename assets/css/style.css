@@ -38,7 +38,7 @@ body.dark .timeline-item p,body.dark .timeline-item li{color:#bac7bf}
 body.dark .interest,body.dark .contact-band,body.dark .now-note{color:#202b2c}
 body.dark .interest:focus-visible,body.dark .contact-band a:focus-visible{outline-color:#202b2c}
 .portrait{margin:18px 0 0;background:var(--pink);border:1px solid var(--ink);overflow:hidden}
-.portrait img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover}
+.portrait img{display:block;width:100%;height:430px;object-fit:cover;object-position:center 30%}
 
 .social-link{display:inline-flex;align-items:center;gap:7px;transition:.2s}
 .social-link:hover{transform:translateY(-2px);border-color:var(--forest);background:var(--card)}
