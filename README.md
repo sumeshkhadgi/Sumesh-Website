@@ -102,8 +102,8 @@ donor, colleague or beneficiary information.
 ### Downloads
 
 Put only files you own or may share in `assets/downloads/`, then add explicit
-links to them in `resources.html`. The directory note is not a downloadable
-resource.
+links to them in `resources.html` or the relevant page. The public CV is linked
+from About. The directory note is not a downloadable resource.
 
 ### Contact details
 
